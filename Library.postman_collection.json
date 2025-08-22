@@ -1,0 +1,181 @@
+{
+	"info": {
+		"_postman_id": "f1e3e3de-3a6a-4a3e-9c2c-accounts-lib",
+		"name": "Library + Accounts API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"description": "Postman collection for the Library server, including /api/books and /accounts endpoints."
+	},
+	"item": [
+		{
+			"name": "Books",
+			"item": [
+				{
+					"name": "Books → Add Book",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"1984\",\n  \"author\": \"Orwell\",\n  \"genre\": \"dystopia\"\n}"
+						},
+						"url": { "raw": "{{baseUrl}}/api/books", "host": ["{{baseUrl}}"], "path": ["api","books"] }
+					},
+					"response": []
+				},
+				{
+					"name": "Books → Get All Books",
+					"request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/books", "host": ["{{baseUrl}}"], "path": ["api","books"] } },
+					"response": []
+				},
+				{
+					"name": "Books → Get Book By Id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/books/book_id?id={{book_id}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api","books","book_id"],
+							"query": [{ "key": "id", "value": "{{book_id}}" }]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Books → Remove Book",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/books?id={{book_id}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api","books"],
+							"query": [{ "key": "id", "value": "{{book_id}}" }]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Books → Pickup Book",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/books/pickup?id={{book_id}}&reader={{reader_name}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api","books","pickup"],
+							"query": [
+								{ "key": "id", "value": "{{book_id}}" },
+								{ "key": "reader", "value": "{{reader_name}}" }
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Books → Return Book",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/books/return?id={{book_id}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api","books","return"],
+							"query": [{ "key": "id", "value": "{{book_id}}" }]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Books → Get Books By Genre",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/books/genre?genre={{genre}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api","books","genre"],
+							"query": [{ "key": "genre", "value": "{{genre}}" }]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Accounts",
+			"item": [
+				{
+					"name": "Accounts → Ping",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": { "raw": "{{baseUrl}}/accounts/ping", "host": ["{{baseUrl}}"], "path": ["accounts","ping"] }
+					},
+					"response": []
+				},
+				{
+					"name": "Accounts → Add Account",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 123456789,\n  \"userName\": \"Oksana\",\n  \"email\": \"oksana@example.com\",\n  \"password\": \"Password1\",\n  \"birthdate\": \"2020-01-01\"\n}"
+						},
+						"url": { "raw": "{{baseUrl}}/accounts", "host": ["{{baseUrl}}"], "path": ["accounts"] }
+					},
+					"response": []
+				},
+				{
+					"name": "Accounts → Get Account By Id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/accounts/reader?id={{reader_id}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["accounts","reader"],
+							"query": [{ "key": "id", "value": "{{reader_id}}" }]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Accounts → Change Password",
+					"request": {
+						"method": "PATCH",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": { "mode": "raw", "raw": "{\n  \"id\": 123456789,\n  \"password\": \"NewPass123\"\n}" },
+						"url": { "raw": "{{baseUrl}}/accounts/password", "host": ["{{baseUrl}}"], "path": ["accounts","password"] }
+					},
+					"response": []
+				},
+				{
+					"name": "Accounts → Remove Account",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/accounts?id={{reader_id}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["accounts"],
+							"query": [{ "key": "id", "value": "{{reader_id}}" }]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{ "key": "baseUrl", "value": "http://localhost:3500" },
+		{ "key": "book_id", "value": "00000000-0000-0000-0000-000000000000" },
+		{ "key": "reader_id", "value": "123456789" },
+		{ "key": "genre", "value": "classic" },
+		{ "key": "status", "value": "on_stock" },
+		{ "key": "reader_name", "value": "Oksana" }
+	]
+}
